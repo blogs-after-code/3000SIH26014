@@ -3,7 +3,7 @@
 | Attribute | Details |
 | :--- | :--- |
 | **Category** | Software |
-| **Theme** | Robotics and Drones |
+| **Theme** | Agriculture, FoodTech & Rural Development |
 | **Organization** | Ministry of Rural Development |
 | **Department** | Dept of land resources (DoLR) |
 | **Submissions** | 0/500 |
