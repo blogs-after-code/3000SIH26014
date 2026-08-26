@@ -1,0 +1,48 @@
+const pool = require('../config/db');
+
+// GET /api/parcels?query=...  (matches ulpin or district)
+async function searchParcels(req, res) {
+  const { query } = req.query;
+  try {
+    const result = query
+      ? await pool.query(
+          `SELECT ulpin, district, state, area FROM parcels
+           WHERE ulpin ILIKE $1 OR district ILIKE $1 LIMIT 25`,
+          [`%${query}%`]
+        )
+      : await pool.query('SELECT ulpin, district, state, area FROM parcels LIMIT 25');
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to search parcels' });
+  }
+}
+
+// GET /api/parcels/:ulpin — pulls parcel + all linked layers
+async function getParcelDetail(req, res) {
+  const { ulpin } = req.params;
+  try {
+    const parcel = await pool.query('SELECT * FROM parcels WHERE ulpin = $1', [ulpin]);
+    if (parcel.rows.length === 0) return res.status(404).json({ error: 'Parcel not found' });
+
+    const [ror, registration, zoning, tax] = await Promise.all([
+      pool.query('SELECT * FROM ror WHERE parcel_ulpin = $1', [ulpin]),
+      pool.query('SELECT * FROM registration WHERE parcel_ulpin = $1', [ulpin]),
+      pool.query('SELECT * FROM zoning_info WHERE parcel_ulpin = $1', [ulpin]),
+      pool.query('SELECT * FROM tax_records WHERE parcel_ulpin = $1', [ulpin]),
+    ]);
+
+    res.json({
+      parcel: parcel.rows[0],
+      ror: ror.rows,
+      registration: registration.rows,
+      zoning: zoning.rows,
+      tax: tax.rows,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to fetch parcel detail' });
+  }
+}
+
+module.exports = { searchParcels, getParcelDetail };
