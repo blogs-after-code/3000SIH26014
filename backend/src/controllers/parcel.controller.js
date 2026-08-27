@@ -18,6 +18,42 @@ async function searchParcels(req, res) {
   }
 }
 
+// GET /api/parcels/geojson?query=...  (same matching as searchParcels, but
+// returns polygon geometry too, as a GeoJSON FeatureCollection for the map view)
+async function searchParcelsGeoJSON(req, res) {
+  const { query } = req.query;
+  try {
+    const result = query
+      ? await pool.query(
+          `SELECT ulpin, district, state, area, ST_AsGeoJSON(geom) AS geom_json
+           FROM parcels WHERE ulpin ILIKE $1 OR district ILIKE $1 LIMIT 100`,
+          [`%${query}%`]
+        )
+      : await pool.query(
+          `SELECT ulpin, district, state, area, ST_AsGeoJSON(geom) AS geom_json
+           FROM parcels LIMIT 100`
+        );
+
+    const features = result.rows
+      .filter((row) => row.geom_json)
+      .map((row) => ({
+        type: 'Feature',
+        geometry: JSON.parse(row.geom_json),
+        properties: {
+          ulpin: row.ulpin,
+          district: row.district,
+          state: row.state,
+          area: row.area,
+        },
+      }));
+
+    res.json({ type: 'FeatureCollection', features });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to fetch parcel geometries' });
+  }
+}
+
 // GET /api/parcels/:ulpin — pulls parcel + all linked layers
 async function getParcelDetail(req, res) {
   const { ulpin } = req.params;
@@ -45,4 +81,4 @@ async function getParcelDetail(req, res) {
   }
 }
 
-module.exports = { searchParcels, getParcelDetail };
+module.exports = { searchParcels, searchParcelsGeoJSON, getParcelDetail };

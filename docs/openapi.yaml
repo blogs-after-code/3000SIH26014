@@ -1,0 +1,313 @@
+openapi: 3.0.3
+info:
+  title: Land Stack API
+  version: "1.0.0"
+  description: >
+    API for the Land Stack prototype (SIH 2026). Exposes parcel-centric land
+    governance data (RoR, zoning, tax) and citizen service request workflows,
+    with role-based access for citizens, officials, and admins.
+servers:
+  - url: http://localhost:5000/api
+
+tags:
+  - name: Auth
+  - name: Parcels
+  - name: Requests
+  - name: Audit
+  - name: Analytics
+
+paths:
+  /health:
+    get:
+      tags: [Auth]
+      summary: Health check
+      responses:
+        "200":
+          description: Service is up
+          content:
+            application/json:
+              schema: { type: object, properties: { status: { type: string, example: ok } } }
+
+  /auth/signup:
+    post:
+      tags: [Auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password, role]
+              properties:
+                name: { type: string }
+                email: { type: string, format: email }
+                password: { type: string, format: password }
+                role: { type: string, enum: [citizen, official, admin] }
+                department: { type: string, nullable: true }
+      responses:
+        "201": { description: User created, content: { application/json: { schema: { $ref: "#/components/schemas/User" } } } }
+        "409": { description: Email already in use }
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Log in and receive a JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, format: password }
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token: { type: string }
+                  user: { $ref: "#/components/schemas/User" }
+        "401": { description: Invalid credentials }
+
+  /parcels:
+    get:
+      tags: [Parcels]
+      summary: Search parcels (public)
+      parameters:
+        - name: query
+          in: query
+          schema: { type: string }
+          description: Matches against ULPIN or district
+      responses:
+        "200":
+          description: List of matching parcels (summary fields only)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ParcelSummary" }
+
+  /parcels/geojson:
+    get:
+      tags: [Parcels]
+      summary: Search parcels as GeoJSON (for map rendering)
+      parameters:
+        - name: query
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: GeoJSON FeatureCollection of matching parcels
+          content:
+            application/json:
+              schema: { type: object, description: "GeoJSON FeatureCollection" }
+
+  /parcels/{ulpin}:
+    get:
+      tags: [Parcels]
+      summary: Get full parcel detail (all linked layers)
+      parameters:
+        - name: ulpin
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Parcel with linked RoR, registration, zoning, tax records
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ParcelDetail" }
+        "404": { description: Parcel not found }
+
+  /requests:
+    post:
+      tags: [Requests]
+      summary: Create a service request (citizen, authenticated)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [parcel_ulpin, type]
+              properties:
+                parcel_ulpin: { type: string }
+                type: { type: string, example: "Mutation" }
+      responses:
+        "201": { description: Request created, content: { application/json: { schema: { $ref: "#/components/schemas/ServiceRequest" } } } }
+    get:
+      tags: [Requests]
+      summary: List all service requests (official/admin only)
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: All service requests
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/ServiceRequest" } }
+        "403": { description: Forbidden — requires official or admin role }
+
+  /requests/mine:
+    get:
+      tags: [Requests]
+      summary: List the logged-in citizen's own service requests
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Requests belonging to the current user
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/ServiceRequest" } }
+
+  /requests/{id}/status:
+    patch:
+      tags: [Requests]
+      summary: Update a service request's status (official/admin only). Writes an audit_log entry.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [pending, approved, rejected, resolved] }
+      responses:
+        "200": { description: Updated request, content: { application/json: { schema: { $ref: "#/components/schemas/ServiceRequest" } } } }
+        "403": { description: Forbidden — requires official or admin role }
+        "404": { description: Request not found }
+
+  /audit-log:
+    get:
+      tags: [Audit]
+      summary: List recent audit log entries (official/admin only)
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Audit log entries joined with acting user's name/role
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/AuditLogEntry" } }
+        "403": { description: Forbidden — requires official or admin role }
+
+  /analytics/summary:
+    get:
+      tags: [Analytics]
+      summary: Aggregate stats — request counts by status, parcel/tax totals (official/admin only)
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Summary analytics
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnalyticsSummary" }
+        "403": { description: Forbidden — requires official or admin role }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string }
+        role: { type: string, enum: [citizen, official, admin] }
+        department: { type: string, nullable: true }
+
+    ParcelSummary:
+      type: object
+      properties:
+        ulpin: { type: string }
+        district: { type: string }
+        state: { type: string }
+        area: { type: number }
+
+    ParcelDetail:
+      type: object
+      properties:
+        parcel: { $ref: "#/components/schemas/ParcelSummary" }
+        ror:
+          type: array
+          items:
+            type: object
+            properties:
+              owner_name: { type: string }
+              ownership_type: { type: string }
+              share: { type: string }
+        registration:
+          type: array
+          items:
+            type: object
+            properties:
+              transaction_type: { type: string }
+              transaction_date: { type: string, format: date }
+              parties: { type: string }
+              doc_ref: { type: string }
+        zoning:
+          type: array
+          items:
+            type: object
+            properties:
+              land_use_type: { type: string }
+              master_plan_ref: { type: string }
+        tax:
+          type: array
+          items:
+            type: object
+            properties:
+              assessed_value: { type: number }
+              tax_status: { type: string }
+              last_paid: { type: string, format: date }
+
+    ServiceRequest:
+      type: object
+      properties:
+        id: { type: integer }
+        parcel_ulpin: { type: string }
+        citizen_id: { type: integer }
+        type: { type: string }
+        status: { type: string, enum: [pending, approved, rejected, resolved] }
+        created_at: { type: string, format: date-time }
+
+    AuditLogEntry:
+      type: object
+      properties:
+        id: { type: integer }
+        action: { type: string }
+        target_record: { type: string }
+        timestamp: { type: string, format: date-time }
+        user_name: { type: string, nullable: true }
+        user_role: { type: string, nullable: true }
+
+    AnalyticsSummary:
+      type: object
+      properties:
+        totalParcels: { type: integer }
+        totalRequests: { type: integer }
+        requestsByStatus:
+          type: object
+          properties:
+            pending: { type: integer }
+            approved: { type: integer }
+            rejected: { type: integer }
+            resolved: { type: integer }
+        taxByStatus: { type: object, additionalProperties: { type: integer } }

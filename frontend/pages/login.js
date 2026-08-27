@@ -24,27 +24,45 @@ export default function Login() {
   return (
     <div>
       <Navbar />
-      <div className="container" style={{ maxWidth: 400 }}>
-        <h2>Login</h2>
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <input
-            className="input"
-            type="email"
-            placeholder="Email"
-            value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
-          />
-          <input
-            className="input"
-            type="password"
-            placeholder="Password"
-            value={form.password}
-            onChange={(e) => setForm({ ...form, password: e.target.value })}
-          />
-          {error && <p style={{ color: 'red' }}>{error}</p>}
-          <button className="btn" type="submit">Login</button>
-        </form>
-        <p>No account? <a href="/signup">Sign up</a></p>
+      <div className="auth-shell">
+        <div className="auth-panel">
+          <span className="eyebrow">Land Stack</span>
+          <h2>Every land record, one parcel-centric login.</h2>
+          <p>Citizens, officials, and admins share the same platform — access is scoped
+          by role once you're signed in.</p>
+          <ul>
+            <li>Search and view any parcel without an account</li>
+            <li>Sign in to raise a service request and track it</li>
+            <li>Officials and admins see the request queue and audit log</li>
+          </ul>
+        </div>
+        <div className="auth-form-panel">
+          <div className="auth-form-inner">
+            <span className="eyebrow">Welcome back</span>
+            <h2 style={{ color: 'var(--ink)' }}>Login</h2>
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <input
+                className="input"
+                type="email"
+                placeholder="Email"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+              />
+              <input
+                className="input"
+                type="password"
+                placeholder="Password"
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+              />
+              {error && <p style={{ color: 'var(--rust)' }}>{error}</p>}
+              <button className="btn" type="submit">Login</button>
+            </form>
+            <p style={{ marginTop: 16, fontSize: 14, color: 'var(--slate)' }}>
+              No account? <a href="/signup" style={{ color: 'var(--marigold-deep)' }}>Sign up</a>
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );
