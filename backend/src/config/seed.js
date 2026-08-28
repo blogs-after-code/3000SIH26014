@@ -21,6 +21,36 @@ async function seed() {
   `);
 
   await pool.query(`
+    INSERT INTO registration (parcel_ulpin, transaction_type, transaction_date, parties, doc_ref) VALUES
+    ('UP-VAR-0001', 'sale', '2025-06-12', 'Mahesh Kumar → Ram Prasad', 'REG-VAR-2025-4471'),
+    ('UP-VAR-0002', 'inheritance', '2024-02-03', 'Late Gopal Devi → Sunita Devi', 'REG-VAR-2024-1183');
+  `);
+
+  await pool.query(`
+    INSERT INTO building_permissions (parcel_ulpin, status, approval_date, doc_ref) VALUES
+    ('UP-VAR-0001', 'approved', '2025-07-20', 'BP-VAR-2025-0891'),
+    ('UP-VAR-0002', 'not_applicable', NULL, NULL);
+  `);
+
+  await pool.query(`
+    INSERT INTO encumbrance (parcel_ulpin, status, lender, details) VALUES
+    ('UP-VAR-0001', 'none', NULL, NULL),
+    ('UP-VAR-0002', 'mortgaged', 'State Bank of India', 'Agricultural loan, sanctioned 2023');
+  `);
+
+  await pool.query(`
+    INSERT INTO disputes (parcel_ulpin, status, case_ref, details) VALUES
+    ('UP-VAR-0001', 'none', NULL, NULL),
+    ('UP-VAR-0002', 'none', NULL, NULL);
+  `);
+
+  await pool.query(`
+    INSERT INTO utilities (parcel_ulpin, water, electricity, sewerage) VALUES
+    ('UP-VAR-0001', true, true, true),
+    ('UP-VAR-0002', true, true, false);
+  `);
+
+  await pool.query(`
     INSERT INTO tax_records (parcel_ulpin, assessed_value, tax_status, last_paid) VALUES
     ('UP-VAR-0001', 850000, 'paid', '2026-04-01'),
     ('UP-VAR-0002', 320000, 'pending', '2025-04-01');

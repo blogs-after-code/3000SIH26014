@@ -12,20 +12,29 @@ export default function Search() {
   const [error, setError] = useState('');
   const [searched, setSearched] = useState(false);
 
-  async function handleSearch(e) {
-    e.preventDefault();
+  async function runSearch(q) {
     setLoading(true);
     setError('');
     try {
-      const res = await api.get('/parcels', { params: { query } });
+      const res = await api.get('/parcels', { params: { query: q } });
       setResults(res.data);
-      setActiveQuery(query); // triggers the map to reload with the same filter
+      setActiveQuery(q); // triggers the map to reload with the same filter
       setSearched(true);
     } catch (err) {
       setError('Search failed. Please check your connection and try again.');
     } finally {
       setLoading(false);
     }
+  }
+
+  function handleSearch(e) {
+    e.preventDefault();
+    runSearch(query);
+  }
+
+  function tryDemo(ulpin) {
+    setQuery(ulpin);
+    runSearch(ulpin);
   }
 
   return (
@@ -49,6 +58,22 @@ export default function Search() {
             {loading ? 'Searching…' : 'Search'}
           </button>
         </form>
+
+        <div className="demo-row">
+          <span className="demo-label">Try a demo parcel:</span>
+          <button type="button" className="demo-chip" onClick={() => tryDemo('UP-VAR-0001')}>
+            <span className="code">UP-VAR-0001</span> Varanasi, UP
+          </button>
+          <button type="button" className="demo-chip" onClick={() => tryDemo('UP-VAR-0002')}>
+            <span className="code">UP-VAR-0002</span> Varanasi, UP
+          </button>
+          <button type="button" className="demo-chip" onClick={() => tryDemo('TN-CHN-8821')}>
+            <span className="code">TN-CHN-8821</span> Sholinganallur, TN
+          </button>
+          <button type="button" className="demo-chip" onClick={() => tryDemo('TN-CHN-8822')}>
+            <span className="code">TN-CHN-8822</span> Sholinganallur, TN
+          </button>
+        </div>
 
         <ParcelMap query={activeQuery} />
 

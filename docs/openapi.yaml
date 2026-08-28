@@ -269,6 +269,38 @@ components:
             properties:
               land_use_type: { type: string }
               master_plan_ref: { type: string }
+        building:
+          type: array
+          items:
+            type: object
+            properties:
+              status: { type: string, enum: [approved, pending, not_applicable] }
+              approval_date: { type: string, format: date, nullable: true }
+              doc_ref: { type: string, nullable: true }
+        encumbrance:
+          type: array
+          items:
+            type: object
+            properties:
+              status: { type: string, enum: [none, mortgaged] }
+              lender: { type: string, nullable: true }
+              details: { type: string, nullable: true }
+        disputes:
+          type: array
+          items:
+            type: object
+            properties:
+              status: { type: string, enum: [none, active] }
+              case_ref: { type: string, nullable: true }
+              details: { type: string, nullable: true }
+        utilities:
+          type: array
+          items:
+            type: object
+            properties:
+              water: { type: boolean }
+              electricity: { type: boolean }
+              sewerage: { type: boolean }
         tax:
           type: array
           items:

@@ -61,10 +61,14 @@ async function getParcelDetail(req, res) {
     const parcel = await pool.query('SELECT * FROM parcels WHERE ulpin = $1', [ulpin]);
     if (parcel.rows.length === 0) return res.status(404).json({ error: 'Parcel not found' });
 
-    const [ror, registration, zoning, tax] = await Promise.all([
+    const [ror, registration, zoning, building, encumbrance, disputes, utilities, tax] = await Promise.all([
       pool.query('SELECT * FROM ror WHERE parcel_ulpin = $1', [ulpin]),
       pool.query('SELECT * FROM registration WHERE parcel_ulpin = $1', [ulpin]),
       pool.query('SELECT * FROM zoning_info WHERE parcel_ulpin = $1', [ulpin]),
+      pool.query('SELECT * FROM building_permissions WHERE parcel_ulpin = $1', [ulpin]),
+      pool.query('SELECT * FROM encumbrance WHERE parcel_ulpin = $1', [ulpin]),
+      pool.query('SELECT * FROM disputes WHERE parcel_ulpin = $1', [ulpin]),
+      pool.query('SELECT * FROM utilities WHERE parcel_ulpin = $1', [ulpin]),
       pool.query('SELECT * FROM tax_records WHERE parcel_ulpin = $1', [ulpin]),
     ]);
 
@@ -73,6 +77,10 @@ async function getParcelDetail(req, res) {
       ror: ror.rows,
       registration: registration.rows,
       zoning: zoning.rows,
+      building: building.rows,
+      encumbrance: encumbrance.rows,
+      disputes: disputes.rows,
+      utilities: utilities.rows,
       tax: tax.rows,
     });
   } catch (err) {

@@ -7,23 +7,44 @@
    ========================================================================== */
 
 :root {
-  /* Color */
-  --ink: #0b2545;        /* primary text, headers */
-  --teal: #114b3f;       /* secondary / positive status */
-  --parchment: #f6f3ea;  /* page background — paper, not cream-startup beige */
-  --parchment-deep: #ece6d6;
-  --marigold: #c97a1a;   /* signature accent — civic, not the generic terracotta */
+  /* Text on light surfaces */
+  --ink: #0b2545;
+  /* Elevated surface on top of the page (cards, inputs) */
+  --surface: #ffffff;
+  /* Page background */
+  --page-bg: #f6f3ea;
+  --page-bg-alt: #ece6d6;
+  /* Dark panels (navbar, hero, footer, standard-card, auth-panel) */
+  --panel-dark: #0b2545;
+  /* Text used ON dark panels — always light, independent of theme */
+  --on-dark: #f4f6f8;
+  --on-dark-muted: #b9c6ce;
+
+  --marigold: #c97a1a;
   --marigold-deep: #a8630f;
-  --slate: #7c93a3;      /* grid lines, borders, muted text */
-  --slate-light: #d8e0e4;
-  --rust: #9c3b2e;       /* overdue / rejected only — never decorative */
-  --white: #ffffff;
+  --slate: #5c7080;       /* muted text on light surfaces */
+  --slate-light: #d8e0e4; /* borders on light surfaces */
+  --rust: #9c3b2e;
+  --teal: #114b3f;
   --base-font-size: 16px;
 
-  /* Type */
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  /* Badge colors — pulled into vars so high-contrast can flip them coherently */
+  --badge-positive-bg: #e2ede9;
+  --badge-positive-fg: var(--teal);
+  --badge-pending-bg: #f4e6cf;
+  --badge-pending-fg: var(--marigold-deep);
+  --badge-negative-bg: #f3e0dc;
+  --badge-negative-fg: var(--rust);
+
+  /* Type — one solid, simple family throughout, mono only for data/codes */
+  --font-display: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* Backward-compat aliases (older CSS below still references these) */
+  --parchment: var(--page-bg);
+  --parchment-deep: var(--page-bg-alt);
+  --white: var(--on-dark);
 }
 
 html {
@@ -31,30 +52,34 @@ html {
   zoom: calc(var(--base-font-size) / 16px);
 }
 
-/* High-contrast mode, toggled from the gov bar — classic black/white/yellow
-   accessibility palette, kept separate from the everyday parchment theme. */
+/* High-contrast mode, toggled from the gov bar. Every surface/text pairing
+   below is redefined together so nothing ends up text-on-same-color. */
 html.high-contrast {
   --ink: #ffffff;
-  --teal: #7CFFB2;
-  --parchment: #000000;
-  --parchment-deep: #111111;
-  --marigold: #FFD500;
-  --marigold-deep: #FFD500;
-  --slate: #cccccc;
-  --slate-light: #444444;
-  --rust: #FF6B6B;
-  --white: #000000;
+  --surface: #0d0d0d;
+  --page-bg: #000000;
+  --page-bg-alt: #161616;
+  --panel-dark: #000000;
+  --on-dark: #ffffff;
+  --on-dark-muted: #e0e0e0;
+
+  --marigold: #ffd500;
+  --marigold-deep: #ffd500;
+  --slate: #d6d6d6;
+  --slate-light: #4a4a4a;
+  --rust: #ff8a80;
+  --teal: #7cffb2;
+
+  --badge-positive-bg: #0f3b28;
+  --badge-positive-fg: #7cffb2;
+  --badge-pending-bg: #3b3007;
+  --badge-pending-fg: #ffd500;
+  --badge-negative-bg: #3b1712;
+  --badge-negative-fg: #ff8a80;
 }
 
-html.high-contrast .navbar,
-html.high-contrast .hero,
-html.high-contrast .site-footer {
-  background: #000;
-}
-
-html.high-contrast .card {
-  background: #000;
-  border: 1px solid #fff;
+html.high-contrast .site-footer .footer-wordmark {
+  color: rgba(255, 255, 255, 0.25);
 }
 
 * {
@@ -110,23 +135,6 @@ a {
   color: #8ea3b5;
 }
 
-.gov-flag {
-  display: inline-flex;
-  flex-direction: column;
-  width: 16px;
-  height: 11px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  overflow: hidden;
-}
-
-.gov-flag span {
-  flex: 1;
-}
-
-.gov-flag-saffron { background: #FF9933; }
-.gov-flag-white { background: #ffffff; }
-.gov-flag-green { background: #138808; }
-
 .gov-bar-right {
   display: flex;
   align-items: center;
@@ -167,14 +175,65 @@ a {
   background: rgba(255, 255, 255, 0.2);
 }
 
-.gov-bar-lang {
-  color: #d8e0e4;
-  font-size: 12px;
-}
-
 .gov-bar-close {
   border: none;
   font-size: 13px;
+}
+
+.gov-bar-lang-wrap {
+  position: relative;
+}
+
+.gov-bar-lang-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  background: #0a1f38;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  min-width: 110px;
+  z-index: 50;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.gov-bar-lang-menu button {
+  background: transparent;
+  border: none;
+  color: #d8e0e4;
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.gov-bar-lang-menu button:hover,
+.gov-bar-lang-menu button[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* Reachable tab shown when the accessibility bar is collapsed — never fully
+   disappears, per GIGW accessibility expectations. */
+.gov-bar-reopen {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #0a1f38;
+  color: #d8e0e4;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 5px 16px;
+  font-size: 12px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  width: 100%;
+}
+
+.gov-bar-reopen:hover {
+  background: #0f2947;
+  color: #fff;
 }
 
 /* ---------- Navbar ---------- */
@@ -183,7 +242,7 @@ a {
   justify-content: space-between;
   align-items: center;
   padding: 16px 28px;
-  background: var(--ink);
+  background: var(--panel-dark);
   color: var(--white);
 }
 
@@ -229,7 +288,7 @@ a {
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  background: var(--ink);
+  background: var(--panel-dark);
   color: var(--white);
   padding: 72px 28px 88px;
   overflow: hidden;
@@ -249,6 +308,7 @@ a {
   position: relative;
   max-width: 1100px;
   margin: 0 auto;
+  text-align: center;
 }
 
 .eyebrow {
@@ -262,22 +322,29 @@ a {
 
 .hero h1 {
   font-size: clamp(32px, 5vw, 52px);
-  max-width: 720px;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
   color: var(--white);
 }
 
 .hero p.lede {
   font-size: 17px;
   color: var(--slate-light);
-  max-width: 560px;
-  margin-bottom: 32px;
+  max-width: 620px;
+  margin: 0 auto 32px;
 }
 
 .hero-stats {
   display: flex;
+  justify-content: center;
   gap: 40px;
   margin-top: 48px;
   flex-wrap: wrap;
+}
+
+.hero-stat {
+  text-align: center;
 }
 
 .hero-stat .num {
@@ -336,7 +403,7 @@ a {
 /* ---------- Cards (survey-marker corners, not soft shadows) ---------- */
 .card {
   position: relative;
-  background: var(--white);
+  background: var(--surface);
   padding: 20px 22px;
   margin-bottom: 16px;
   border: 1px solid var(--slate-light);
@@ -385,9 +452,107 @@ a {
   border-radius: 2px;
 }
 
-.badge-paid, .badge-approved, .badge-resolved { background: #e2ede9; color: var(--teal); }
-.badge-pending { background: #f4e6cf; color: var(--marigold-deep); }
-.badge-overdue, .badge-rejected { background: #f3e0dc; color: var(--rust); }
+.badge-paid, .badge-approved, .badge-resolved { background: var(--badge-positive-bg); color: var(--badge-positive-fg); }
+.badge-pending { background: var(--badge-pending-bg); color: var(--badge-pending-fg); }
+.badge-overdue, .badge-rejected { background: var(--badge-negative-bg); color: var(--badge-negative-fg); }
+
+/* ---------- Integrated-systems checklist (parcel detail page) ---------- */
+.sources-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 28px;
+}
+
+.source-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--slate-light);
+  color: var(--slate);
+  background: var(--surface);
+}
+
+.source-chip-ok {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.layer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* ---------- Integrated systems / data sources grid (landing page) ---------- */
+.sources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.source-card {
+  background: var(--surface);
+  border: 1px solid var(--slate-light);
+  border-left: 3px solid var(--teal);
+  padding: 14px 16px;
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.source-card span {
+  color: var(--teal);
+  margin-right: 6px;
+  font-family: var(--font-mono);
+}
+
+.source-card small {
+  display: block;
+  font-weight: 400;
+  color: var(--slate);
+  font-size: 12.5px;
+  margin-top: 3px;
+}
+
+/* ---------- Demo quick-try row (like a "try sample" panel) ---------- */
+.demo-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: -10px 0 20px;
+}
+
+.demo-label {
+  font-size: 13px;
+  color: var(--slate);
+}
+
+.demo-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--slate-light);
+  border-radius: 20px;
+  padding: 6px 14px 6px 6px;
+  font-size: 12.5px;
+  font-family: var(--font-body);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.demo-chip:hover {
+  border-color: var(--marigold);
+}
+
+.demo-chip .code {
+  border-radius: 20px;
+  padding: 3px 10px;
+}
 
 /* ---------- Forms ---------- */
 .input {
@@ -397,7 +562,7 @@ a {
   font-size: 14px;
   font-family: var(--font-body);
   width: 100%;
-  background: var(--white);
+  background: var(--surface);
 }
 
 .input:focus {
@@ -413,7 +578,7 @@ a {
 }
 
 .auth-panel {
-  background: var(--ink);
+  background: var(--panel-dark);
   color: var(--white);
   padding: 64px 48px;
   display: flex;
@@ -493,7 +658,8 @@ section h2 {
 /* ---------- Section header (eyebrow + heading + optional lede) ---------- */
 .section-header {
   max-width: 640px;
-  margin-bottom: 36px;
+  margin: 0 auto 36px;
+  text-align: center;
 }
 
 .section-header h2 {
@@ -612,7 +778,7 @@ section h2 {
   border: 1px solid var(--marigold);
   color: var(--marigold);
   font-size: 22px;
-  background: var(--white);
+  background: var(--surface);
 }
 
 .ecosystem-node strong {
@@ -642,7 +808,7 @@ section h2 {
   align-items: center;
   gap: 12px;
   border: 1px solid var(--ink);
-  background: var(--white);
+  background: var(--surface);
   padding: 14px 28px;
   text-align: left;
 }
@@ -668,8 +834,9 @@ section h2 {
 }
 
 .impact-stat {
-  background: var(--white);
+  background: var(--surface);
   padding: 24px;
+  text-align: center;
 }
 
 .impact-stat .num {
@@ -693,7 +860,7 @@ section h2 {
 }
 
 .transformation-card {
-  background: var(--white);
+  background: var(--surface);
 }
 
 .transformation-card .tag {
@@ -729,13 +896,13 @@ section h2 {
 }
 
 .before-box {
-  background: #f3e0dc;
-  color: var(--rust);
+  background: var(--badge-negative-bg);
+  color: var(--badge-negative-fg);
 }
 
 .after-box {
-  background: #e2ede9;
-  color: var(--teal);
+  background: var(--badge-positive-bg);
+  color: var(--badge-positive-fg);
 }
 
 .before-after .tag-label {
@@ -756,7 +923,7 @@ section h2 {
 }
 
 .workflow-step {
-  background: var(--white);
+  background: var(--surface);
   padding: 22px 20px;
   border: 1px solid var(--slate-light);
   position: relative;
@@ -789,7 +956,7 @@ section h2 {
 }
 
 .standard-card {
-  background: var(--ink);
+  background: var(--panel-dark);
   color: var(--white);
   padding: 22px 20px;
 }
@@ -816,7 +983,7 @@ section h2 {
 
 /* ---------- CTA banner ---------- */
 .cta-banner {
-  background: var(--ink);
+  background: var(--panel-dark);
   color: var(--white);
   text-align: center;
   padding: 56px 24px;
@@ -835,7 +1002,7 @@ section h2 {
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: var(--ink);
+  background: var(--panel-dark);
   color: var(--slate-light);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }

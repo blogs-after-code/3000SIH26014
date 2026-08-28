@@ -41,6 +41,34 @@ it never needs to know a state's original field names.
 | `land_use_type` | enum | `residential`, `agricultural`, `commercial`, `industrial`, `mixed` |
 | `master_plan_ref` | string | |
 
+### Building Permission
+| Canonical field | Type | Notes |
+|---|---|---|
+| `status` | enum | `approved`, `pending`, `not_applicable` |
+| `approval_date` | date | ISO 8601 |
+| `doc_ref` | string | Permit/approval number |
+
+### Encumbrance
+| Canonical field | Type | Notes |
+|---|---|---|
+| `status` | enum | `none`, `mortgaged` |
+| `lender` | string | nullable |
+| `details` | string | nullable |
+
+### Dispute
+| Canonical field | Type | Notes |
+|---|---|---|
+| `status` | enum | `none`, `active` |
+| `case_ref` | string | Court/case reference, nullable |
+| `details` | string | nullable |
+
+### Utilities
+| Canonical field | Type | Notes |
+|---|---|---|
+| `water` | boolean | |
+| `electricity` | boolean | |
+| `sewerage` | boolean | |
+
 ### Tax
 | Canonical field | Type | Notes |
 |---|---|---|
@@ -76,10 +104,16 @@ state data:
 | `patta_type` | `single` / `joint` | `ownership_type` | Mapped: `single`→`individual`, `joint`→`joint` |
 | `land_classification` | `nanjai` (wet/agricultural) | `land_use_type` | Mapped: `nanjai`/`punjai`→`agricultural`, `natham`→`residential` |
 | `kist_status` | `paid` / `arrears` | `tax_status` | Mapped: `arrears`→`overdue` |
+| `doc_regn_type` / `doc_regn_no` | `sale_deed` / `TN-REG-...` | `registration.transaction_type` / `doc_ref` | Renamed |
+| `planning_permit_status` | `granted` | `building.status` | Mapped: `granted`→`approved` |
+| `loan_status` | `nil` / `active` | `encumbrance.status` | Mapped: `nil`→`none`, `active`→`mortgaged` |
+| `litigation_status` | `nil` / `active` | `dispute.status` | Mapped: `nil`→`none`, `active`→`active` |
+| `kudimaramathu_water` / `tangedco_power` / `ugd_sewerage` | booleans | `utilities.water` / `.electricity` / `.sewerage` | Renamed |
 
-This mapping table is what the seed/ingestion script for Tamil Nadu will implement next —
-raw TN-format rows go through this transform before insertion into the same canonical
-`parcels` / `ror` / `zoning_info` / `tax_records` tables UP already uses.
+This mapping is implemented and live — `backend/src/config/seed-tn.js` runs raw TN-format
+rows through this exact transform before insertion into the same canonical `parcels`,
+`ror`, `registration`, `zoning_info`, `building_permissions`, `encumbrance`, `disputes`,
+`utilities`, and `tax_records` tables UP already uses.
 
 ## Implementation note
 Because the transform happens at ingestion (seed/import time), the API and database schema

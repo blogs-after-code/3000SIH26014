@@ -1,6 +1,8 @@
 import Navbar from '../components/Navbar';
+import { useLang } from '../lib/i18n';
 
 export default function Home() {
+  const { t } = useLang();
   return (
     <div>
       <Navbar />
@@ -9,24 +11,20 @@ export default function Home() {
       <div className="hero">
         <div className="hero-grid" />
         <div className="hero-inner">
-          <div className="eyebrow">25.3176° N, 82.9739° E · Digital Public Infrastructure</div>
-          <h1>One parcel. Every record. Any state's format.</h1>
-          <p className="lede">
-            Land Stack unifies cadastral maps, ownership, zoning, and tax records — fragmented
-            today across departments and states — into a single parcel-centric platform, keyed
-            by ULPIN.
-          </p>
-          <a className="btn" href="/search">Search a Parcel →</a>
-          <a className="btn btn-outline" href="#ecosystem" style={{ marginLeft: 12 }}>How it works</a>
+          <div className="eyebrow">{t('heroEyebrow')}</div>
+          <h1>{t('heroTitle')}</h1>
+          <p className="lede">{t('heroLede')}</p>
+          <a className="btn" href="/search">{t('heroCta')}</a>
+          <a className="btn btn-outline" href="#sources" style={{ marginLeft: 12 }}>See connected systems</a>
 
           <div className="hero-stats">
             <div className="hero-stat">
-              <span className="num">2</span>
-              <span className="label">states onboarded<br />(UP · Tamil Nadu)</span>
+              <span className="num">8</span>
+              <span className="label">departmental layers<br />unified per parcel</span>
             </div>
             <div className="hero-stat">
-              <span className="num">4</span>
-              <span className="label">governance layers<br />per parcel</span>
+              <span className="num">2</span>
+              <span className="label">states onboarded<br />(UP · Tamil Nadu)</span>
             </div>
             <div className="hero-stat">
               <span className="num">1</span>
@@ -41,31 +39,60 @@ export default function Home() {
         <section>
           <span className="eyebrow">The Problem</span>
           <div className="problem-block">
-            <p>Cadastral maps sit with the revenue department. Ownership records sit with
-            the registrar. Zoning sits with town planning. Tax sits with the municipality.</p>
+            <p>Revenue holds the RoR. Registration holds the sale deed. Planning holds zoning.
+            Building Authority holds the permit. Banks hold the mortgage. Courts hold the
+            dispute. Utilities and the municipality hold connections and tax — for the
+            same piece of land.</p>
             <p>None of them talk to each other — so a citizen re-proves the same facts to
-            four offices, and a dispute takes months to resolve because no one can see
+            eight offices, and a dispute takes months to resolve because no one can see
             the full picture.</p>
           </div>
 
           <div className="solution-steps">
             <div className="solution-step">
               <span className="step-num">01</span>
-              <h3>Search once, by ULPIN or district</h3>
-              <p>One search finds the parcel — no separate portal per department.</p>
+              <h3>One identity per parcel</h3>
+              <p>Every department's record is linked by the same ULPIN — not merged into one database, just connected by it.</p>
             </div>
             <div className="solution-step">
               <span className="step-num">02</span>
-              <h3>See every layer together</h3>
-              <p>Ownership, zoning, and tax status shown against the same cadastral parcel.</p>
+              <h3>Search once, see every layer</h3>
+              <p>Ownership, registration, zoning, permits, mortgage, disputes, utilities, tax — on one parcel page.</p>
             </div>
             <div className="solution-step">
               <span className="step-num">03</span>
               <h3>Raise and track requests</h3>
-              <p>Mutation, certificates, or clearances — one dashboard, full audit trail.</p>
+              <p>Mutation, certificates, or clearances — one dashboard, full audit trail across departments.</p>
             </div>
           </div>
         </section>
+      </div>
+
+      {/* ---------- Integrated systems / data sources ---------- */}
+      <div className="section-alt">
+      <div className="container" id="sources">
+        <section>
+          <div className="section-header">
+            <span className="eyebrow">Not A Database. An Integration Layer.</span>
+            <h2>Eight departmental systems, connected by one parcel ID</h2>
+            <p>Land Stack doesn't store what each department already owns — it links to it.
+            Every layer below is a real, separately-owned record type, joined only by
+            ULPIN. This is what makes the platform an integration layer rather than
+            a single property database.</p>
+          </div>
+
+          <div className="sources-grid">
+            <div className="source-card"><span>✓</span> Revenue Records <small>Record of Rights</small></div>
+            <div className="source-card"><span>✓</span> Registration <small>Sale / transfer deeds</small></div>
+            <div className="source-card"><span>✓</span> Planning Dept. <small>Zoning &amp; master plan</small></div>
+            <div className="source-card"><span>✓</span> Building Authority <small>Permits &amp; approvals</small></div>
+            <div className="source-card"><span>✓</span> Banking <small>Encumbrance / mortgage</small></div>
+            <div className="source-card"><span>✓</span> Courts <small>Dispute status</small></div>
+            <div className="source-card"><span>✓</span> Utilities <small>Water, power, sewerage</small></div>
+            <div className="source-card"><span>✓</span> Municipal Tax <small>Assessment &amp; payment</small></div>
+          </div>
+        </section>
+      </div>
       </div>
 
       {/* ---------- The canonical layers ---------- */}
@@ -100,7 +127,7 @@ export default function Home() {
               <h3 style={{ fontSize: 16 }}>Taxation</h3>
               <p style={{ color: 'var(--slate)', fontSize: 14 }}>Assessed value, payment status.</p>
             </div>
-          </div>
+      </div>
         </section>
       </div>
 
@@ -154,14 +181,14 @@ export default function Home() {
       {/* ---------- Real numbers ---------- */}
       <div className="container">
         <section>
-          <span className="eyebrow">Prototype Scope, Today</span>
+          <span className="eyebrow" style={{ textAlign: 'center', display: 'block' }}>Prototype Scope, Today</span>
           <div className="impact-stats">
             <div className="impact-stat">
               <span className="num">2</span>
               <span className="label">state data formats normalized into one schema</span>
             </div>
             <div className="impact-stat">
-              <span className="num">4</span>
+              <span className="num">7</span>
               <span className="label">request types trackable end-to-end</span>
             </div>
             <div className="impact-stat">

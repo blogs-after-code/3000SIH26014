@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useLang } from '../lib/i18n';
 
 export default function Navbar() {
   const router = useRouter();
   const [user, setUser] = useState(null);
+  const { t } = useLang();
 
   useEffect(() => {
     const stored = window.localStorage.getItem('user');
@@ -26,23 +28,23 @@ export default function Navbar() {
           <path d="M3 9H21M9 3V21" stroke="#C97A1A" strokeWidth="1" opacity="0.6" />
           <circle cx="9" cy="9" r="1.6" fill="#C97A1A" />
         </svg>
-        Land Stack
+        {t('brand')}
       </Link>
       <div className="navbar-links">
-        <Link href="/search" className="nav-link">Search Parcel</Link>
+        <Link href="/search" className="nav-link">{t('navSearch')}</Link>
         {user ? (
           <>
             <Link href="/dashboard" className="nav-link">
               {user.name} <span className="nav-role">· {user.role}</span>
             </Link>
             <button type="button" className="btn btn-outline btn-sm" onClick={handleLogout}>
-              Log Out
+              {t('navLogout')}
             </button>
           </>
         ) : (
           <>
-            <Link href="/login" className="nav-link">Login</Link>
-            <Link href="/signup" className="btn btn-sm">Sign Up</Link>
+            <Link href="/login" className="nav-link">{t('navLogin')}</Link>
+            <Link href="/signup" className="btn btn-sm">{t('navSignup')}</Link>
           </>
         )}
       </div>

@@ -58,6 +58,30 @@ CREATE TABLE IF NOT EXISTS tax_records (
   last_paid DATE
 );
 
+CREATE TABLE IF NOT EXISTS encumbrance (
+  id SERIAL PRIMARY KEY,
+  parcel_ulpin TEXT REFERENCES parcels(ulpin),
+  status TEXT,       -- 'none' or 'mortgaged'
+  lender TEXT,
+  details TEXT
+);
+
+CREATE TABLE IF NOT EXISTS disputes (
+  id SERIAL PRIMARY KEY,
+  parcel_ulpin TEXT REFERENCES parcels(ulpin),
+  status TEXT,        -- 'none' or 'active'
+  case_ref TEXT,
+  details TEXT
+);
+
+CREATE TABLE IF NOT EXISTS utilities (
+  id SERIAL PRIMARY KEY,
+  parcel_ulpin TEXT REFERENCES parcels(ulpin),
+  water BOOLEAN DEFAULT false,
+  electricity BOOLEAN DEFAULT false,
+  sewerage BOOLEAN DEFAULT false
+);
+
 CREATE TABLE IF NOT EXISTS service_requests (
   id SERIAL PRIMARY KEY,
   parcel_ulpin TEXT REFERENCES parcels(ulpin),
