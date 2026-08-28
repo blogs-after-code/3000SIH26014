@@ -1,9 +1,9 @@
 openapi: 3.0.3
 info:
-  title: Land Stack API
+  title: BhoomiGrid API
   version: "1.0.0"
   description: >
-    API for the Land Stack prototype (SIH 2026). Exposes parcel-centric land
+    API for the BhoomiGrid prototype (SIH 2026). Exposes parcel-centric land
     governance data (RoR, zoning, tax) and citizen service request workflows,
     with role-based access for citizens, officials, and admins.
 servers:

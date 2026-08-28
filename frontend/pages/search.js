@@ -73,6 +73,12 @@ export default function Search() {
           <button type="button" className="demo-chip" onClick={() => tryDemo('TN-CHN-8822')}>
             <span className="code">TN-CHN-8822</span> Sholinganallur, TN
           </button>
+          <button type="button" className="demo-chip" onClick={() => tryDemo('UP-LKO-0014')}>
+            <span className="code">UP-LKO-0014</span> Lucknow · active dispute
+          </button>
+          <button type="button" className="demo-chip" onClick={() => tryDemo('UP-AGR-0042')}>
+            <span className="code">UP-AGR-0042</span> Agra · tax overdue
+          </button>
         </div>
 
         <ParcelMap query={activeQuery} />

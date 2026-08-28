@@ -1,6 +1,6 @@
-# Land Stack — Progress
+# BhoomiGrid — Progress
 
-Project: Land Stack (SIH 2026 problem statement)
+Project: BhoomiGrid (SIH 2026 problem statement)
 Stack: Next.js frontend, Express backend, PostgreSQL + PostGIS
 Approach: phase-wise build. Phase 1 = website only (frontend/backend/docs). ml-service deferred.
 
@@ -89,7 +89,7 @@ land-records product better — but borrowed the **structure and credibility det
 - **`pages/index.js` fully restructured** into a narrative: hero → problem statement
   (fragmented records across departments) → 3-step solution → canonical schema layers
   (kept from before) → ecosystem diagram (Citizens/Officials/Departments converging on
-  the Land Stack layer) → honest capability stats (not invented growth numbers — things
+  the BhoomiGrid layer) → honest capability stats (not invented growth numbers — things
   like "2 states normalized", "100% of status changes audited") → 3 before/after case
   studies (Mutation, Ownership Verification, Tax Clearance) → how-it-works steps →
   "Built on Open Standards" section that's honestly tied to the real architecture

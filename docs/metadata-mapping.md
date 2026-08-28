@@ -1,8 +1,8 @@
-# Land Stack — Metadata Mapping Schema
+# BhoomiGrid — Metadata Mapping Schema
 
 ## Why this exists
 Land is a state subject — every state names, structures, and units its land records
-differently. Land Stack's API and UI work against one **canonical schema**. Each state's
+differently. BhoomiGrid's API and UI work against one **canonical schema**. Each state's
 raw source data is mapped into that canonical schema at ingestion time. This doc defines
 the canonical fields and shows how a state's raw format maps onto them.
 

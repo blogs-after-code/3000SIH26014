@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Land Stack — Design Tokens
+   BhoomiGrid — Design Tokens
    Direction: "cadastral survey" — the platform is built on parcel boundaries
    and coordinates, so the UI borrows from survey documents: corner tick marks
    instead of soft shadow cards, monospace for anything that is data (ULPIN,
@@ -27,6 +27,12 @@
   --rust: #9c3b2e;
   --teal: #114b3f;
   --base-font-size: 16px;
+
+  /* Text placed ON TOP of an accent-colored surface (marigold buttons/badges).
+     Marigold is always a light/bright accent in every theme, so this stays a
+     fixed dark value instead of following --ink (which flips to white in
+     high-contrast mode and made buttons unreadable — white-on-yellow). */
+  --on-accent: #1a1200;
 
   /* Badge colors — pulled into vars so high-contrast can flip them coherently */
   --badge-positive-bg: #e2ede9;
@@ -76,6 +82,9 @@ html.high-contrast {
   --badge-pending-fg: #ffd500;
   --badge-negative-bg: #3b1712;
   --badge-negative-fg: #ff8a80;
+
+  /* Marigold turns bright yellow in high-contrast — keep the text on it dark. */
+  --on-accent: #1a1200;
 }
 
 html.high-contrast .site-footer .footer-wordmark {
@@ -166,7 +175,7 @@ a {
 .gov-bar-icon[aria-pressed="true"] {
   background: var(--marigold);
   border-color: var(--marigold);
-  color: #0a1f38;
+  color: var(--on-accent);
 }
 
 .gov-bar-divider {
@@ -363,7 +372,7 @@ a {
 .btn {
   display: inline-block;
   background: var(--marigold);
-  color: var(--ink);
+  color: var(--on-accent);
   border: none;
   padding: 12px 22px;
   border-radius: 3px;

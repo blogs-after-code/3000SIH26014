@@ -1,4 +1,4 @@
-# Land Stack — Standard Technical Document
+# BhoomiGrid — Standard Technical Document
 
 ## 1. System Architecture
 ```
@@ -13,7 +13,7 @@ Database   → PostgreSQL + PostGIS (spatial data + relational land records)
 - Full endpoint list: see `docs/openapi.yaml`.
 
 ## 2. Data Schema & Standards
-Land Stack uses a single **canonical schema** (Parcel, RoR, Registration, Zoning,
+BhoomiGrid uses a single **canonical schema** (Parcel, RoR, Registration, Zoning,
 Building Permission, Tax) that every state's data is normalized into, regardless of
 source format. Full canonical field definitions and worked mapping examples (Uttar
 Pradesh, Tamil Nadu) are in `docs/metadata-mapping.md`.

@@ -1,4 +1,4 @@
-# Land Stack — PRD (SIH 2026)
+# BhoomiGrid — PRD (SIH 2026)
 
 > Phase 1 focus: website only — `frontend`, `backend`, `docs`. `ml-service` is deferred to a later phase.
 
@@ -6,7 +6,7 @@
 Land governance in India is fragmented across departments: cadastral maps, Record of Rights (RoR), registration, master plans, building permissions, taxation, and utility data all live in disconnected systems. This causes duplication, inconsistent records, delayed ownership info, and poor citizen experience. Land is a state subject, so formats/terminology/workflows vary by state.
 
 ## 2. Goal
-Build a scalable prototype of **Land Stack**: a parcel-centric, GIS-based digital platform that unifies land datasets into one interoperable framework — usable across states despite format differences.
+Build a scalable prototype of **BhoomiGrid**: a parcel-centric, GIS-based digital platform that unifies land datasets into one interoperable framework — usable across states despite format differences.
 
 ## 3. Core Concept — Layered Data Model
 - **Base layer:** georeferenced cadastral maps, parcel boundaries, unique parcel ID (ULPIN)
@@ -64,7 +64,7 @@ This 3-folder split is fine and is actually the recommended structure here — k
 
 Suggested layout inside each:
 ```
-land-stack/
+bhoomigrid/
 ├── frontend/         (Next.js app)
 ├── backend/          (API server, DB models, auth, RBAC)
 ├── ml-service/       (ML inference API, models, notebooks)

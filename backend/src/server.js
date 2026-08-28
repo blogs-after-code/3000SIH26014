@@ -26,4 +26,4 @@ app.use('/api/analytics', analyticsRoutes);
 app.use((req, res) => res.status(404).json({ error: 'Not found' }));
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Land Stack backend running on port ${PORT}`));
+app.listen(PORT, () => console.log(`BhoomiGrid backend running on port ${PORT}`));

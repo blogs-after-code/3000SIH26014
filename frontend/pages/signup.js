@@ -24,7 +24,7 @@ export default function Signup() {
       <Navbar />
       <div className="auth-shell">
         <div className="auth-panel">
-          <span className="eyebrow">Land Stack</span>
+          <span className="eyebrow">BhoomiGrid</span>
           <h2>One account, scoped by role.</h2>
           <p>This is a working prototype — the role selector below is a stand-in for
           identity verification, which is being designed separately.</p>

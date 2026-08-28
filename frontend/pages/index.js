@@ -75,7 +75,7 @@ export default function Home() {
           <div className="section-header">
             <span className="eyebrow">Not A Database. An Integration Layer.</span>
             <h2>Eight departmental systems, connected by one parcel ID</h2>
-            <p>Land Stack doesn't store what each department already owns — it links to it.
+            <p>BhoomiGrid doesn't store what each department already owns — it links to it.
             Every layer below is a real, separately-owned record type, joined only by
             ULPIN. This is what makes the platform an integration layer rather than
             a single property database.</p>
@@ -102,7 +102,7 @@ export default function Home() {
             <span className="eyebrow">One Schema, Any State's Format</span>
             <h2>Built to absorb whatever a state already has</h2>
             <p>Land is a state subject — every state names and structures its records
-            differently. Land Stack normalizes each state's raw data into one canonical
+            differently. BhoomiGrid normalizes each state's raw data into one canonical
             schema at ingestion, so the same API and UI work everywhere without a rewrite.</p>
           </div>
 
@@ -138,7 +138,7 @@ export default function Home() {
             <div className="section-header">
               <span className="eyebrow">The Interoperability Layer</span>
               <h2>Every stakeholder, one parcel record</h2>
-              <p>Land Stack doesn't replace departmental systems — it sits underneath them,
+              <p>BhoomiGrid doesn't replace departmental systems — it sits underneath them,
               normalizing whatever format each state or department already uses.</p>
             </div>
 
@@ -170,7 +170,7 @@ export default function Home() {
 
             <div className="ecosystem-layer">
               <div>
-                <strong>Land Stack canonical layer</strong>
+                <strong>BhoomiGrid canonical layer</strong>
                 <span>PostGIS · WGS84 · ULPIN-keyed · RBAC-scoped</span>
               </div>
             </div>

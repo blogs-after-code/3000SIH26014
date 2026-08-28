@@ -26,7 +26,7 @@ export default function Login() {
       <Navbar />
       <div className="auth-shell">
         <div className="auth-panel">
-          <span className="eyebrow">Land Stack</span>
+          <span className="eyebrow">BhoomiGrid</span>
           <h2>Every land record, one parcel-centric login.</h2>
           <p>Citizens, officials, and admins share the same platform — access is scoped
           by role once you're signed in.</p>

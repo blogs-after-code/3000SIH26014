@@ -23,10 +23,11 @@ export default function Navbar() {
   return (
     <nav className="navbar">
       <Link href="/" className="brand">
-        <svg className="brand-mark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="3" y="3" width="18" height="18" stroke="#C97A1A" strokeWidth="2" />
-          <path d="M3 9H21M9 3V21" stroke="#C97A1A" strokeWidth="1" opacity="0.6" />
-          <circle cx="9" cy="9" r="1.6" fill="#C97A1A" />
+        <svg className="brand-mark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          {/* BhoomiGrid mark: a 3x3 parcel grid with the home/anchor parcel highlighted */}
+          <rect x="1.5" y="1.5" width="21" height="21" rx="1.5" stroke="var(--marigold)" strokeWidth="1.4" opacity="0.55" />
+          <path d="M1.5 8.5H22.5M1.5 15.5H22.5M8.5 1.5V22.5M15.5 1.5V22.5" stroke="var(--marigold)" strokeWidth="1.1" opacity="0.55" />
+          <rect x="8.5" y="8.5" width="7" height="7" fill="var(--marigold)" />
         </svg>
         {t('brand')}
       </Link>

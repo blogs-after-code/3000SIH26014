@@ -1,7 +1,7 @@
 {
-  "name": "land-stack-backend",
+  "name": "bhoomigrid-backend",
   "version": "1.0.0",
-  "description": "Land Stack backend API (Express)",
+  "description": "BhoomiGrid backend API (Express)",
   "main": "src/server.js",
   "type": "commonjs",
   "scripts": {

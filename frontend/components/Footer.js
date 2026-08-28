@@ -3,7 +3,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-top">
         <div className="footer-blurb">
-          <div className="footer-brand">Land Stack</div>
+          <div className="footer-brand">BhoomiGrid</div>
           <p>
             A parcel-centric digital public infrastructure for land governance — one
             schema, one API, every state. Built for the Ministry of Rural Development's
@@ -34,9 +34,9 @@ export default function Footer() {
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Use</a>
           <a href="#">Accessibility Statement</a>
-          <span>© 2026 Land Stack · Dept. of Land Resources</span>
+          <span>© 2026 BhoomiGrid · Dept. of Land Resources</span>
         </div>
-        <div className="footer-wordmark">LAND STACK</div>
+        <div className="footer-wordmark">BHOOMIGRID</div>
       </div>
     </footer>
   );
