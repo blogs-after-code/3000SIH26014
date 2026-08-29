@@ -58,6 +58,8 @@ function CitizenDashboard({ user }) {
             </div>
           ))}
         </section>
+
+        <EntityMatchPanel />
       </div>
     </div>
   );
