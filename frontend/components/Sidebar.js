@@ -88,17 +88,6 @@ export default function Sidebar({ isOpen, onClose }) {
             <Link href="/parcel/TN-CHN-8821" className="sidebar-parcel-chip">TN-CHN-8821</Link>
             <Link href="/parcel/TN-CHN-8822" className="sidebar-parcel-chip">TN-CHN-8822</Link>
           </div>
-
-          <div className="sidebar-section-title">Microservice API Links</div>
-          <a href="http://localhost:8001/docs" target="_blank" rel="noreferrer" className="sidebar-link sidebar-link-ext">
-            ⚡ ML API Swagger (Port 8001) ↗
-          </a>
-          <a href="http://localhost:8000/docs" target="_blank" rel="noreferrer" className="sidebar-link sidebar-link-ext">
-            🤖 RAG API Docs (Port 8000) ↗
-          </a>
-          <a href="http://localhost:5000/api/health" target="_blank" rel="noreferrer" className="sidebar-link sidebar-link-ext">
-            🗄️ Backend API (Port 5000) ↗
-          </a>
         </nav>
       </aside>
     </>
