@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Navbar from '../../components/Navbar';
+import FraudRiskCard from '../../components/FraudRiskCard';
+import ChangeDetectionCard from '../../components/ChangeDetectionCard';
 import api from '../../lib/api';
 
 export default function ParcelDetail() {
@@ -173,6 +175,13 @@ export default function ParcelDetail() {
             ))}
           </div>
         </div>
+
+        {/* ---- AI / ML Intelligence Section ---- */}
+        <div className="ai-section-header">
+          <span className="eyebrow">AI-Powered Intelligence</span>
+        </div>
+        <FraudRiskCard ulpin={parcel.ulpin} />
+        <ChangeDetectionCard ulpin={parcel.ulpin} />
 
         {(!user || user.role === 'citizen') && (
           <ServiceRequestForm ulpin={parcel.ulpin} loggedIn={!!user} />

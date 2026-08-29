@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Navbar from '../components/Navbar';
+import EntityMatchPanel from '../components/EntityMatchPanel';
 import api from '../lib/api';
 
 const STATUS_OPTIONS = ['pending', 'approved', 'rejected', 'resolved'];
@@ -171,6 +172,8 @@ function StaffDashboard({ user }) {
             </div>
           ))}
         </section>
+
+        <EntityMatchPanel />
       </div>
     </div>
   );
