@@ -2,6 +2,7 @@ import Head from 'next/head';
 import '../styles/globals.css';
 import GovBar from '../components/GovBar';
 import Footer from '../components/Footer';
+import AiAssistant from '../components/AiAssistant';
 
 export default function App({ Component, pageProps }) {
   return (
@@ -18,6 +19,7 @@ export default function App({ Component, pageProps }) {
       <GovBar />
       <Component {...pageProps} />
       <Footer />
+      <AiAssistant />
     </>
   );
 }
