@@ -31,7 +31,7 @@ export default function FraudRiskCard({ ulpin }) {
     return (
       <div className="risk-card">
         <span className="eyebrow" style={{ marginBottom: 8 }}>AI Intelligence · Fraud Detection</span>
-        <div className="risk-card-loading">⏳ Analyzing title risk…</div>
+        <div className="risk-card-loading">Analyzing title risk…</div>
       </div>
     );
   }
@@ -40,7 +40,7 @@ export default function FraudRiskCard({ ulpin }) {
     return (
       <div className="risk-card">
         <span className="eyebrow" style={{ marginBottom: 8 }}>AI Intelligence · Fraud Detection</span>
-        <div className="risk-card-error">⚠ {error}</div>
+        <div className="risk-card-error">{error}</div>
       </div>
     );
   }
@@ -82,7 +82,7 @@ export default function FraudRiskCard({ ulpin }) {
           {data.flags.length > 0 && (
             <div className="risk-flags">
               {data.flags.map((f) => (
-                <span key={f} className="risk-flag">⚑ {f.replace(/_/g, ' ')}</span>
+                <span key={f} className="risk-flag">{f.replace(/_/g, ' ')}</span>
               ))}
             </div>
           )}

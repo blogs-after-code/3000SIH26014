@@ -52,7 +52,7 @@ export default function Navbar() {
         <div className="navbar-links">
           <Link href="/search" className="nav-link">{t('navSearch')}</Link>
           <Link href="/benami" className="nav-link" style={{ color: 'var(--marigold)' }}>
-            🕵️ Benami Scan
+            Benami Scan
           </Link>
           {user ? (
             <>

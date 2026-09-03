@@ -34,6 +34,8 @@ def analyze(req: AnalyzeRequest):
         raise HTTPException(status_code=404, detail=str(e))
     except RuntimeError as e:
         raise HTTPException(status_code=422, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Satellite analysis failed: {e}")
 
     return {
         "ulpin": report.ulpin,

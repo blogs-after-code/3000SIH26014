@@ -309,22 +309,51 @@ export default function Home() {
             </div>
             <div className="standards-grid">
               <div className="standard-card">
-                <h3><span className="std-icon">◱</span> PostGIS geometry</h3>
+                <h3 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--marigold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 17 12 22 22 17" />
+                    <polyline points="2 12 12 17 22 12" />
+                  </svg>
+                  PostGIS geometry
+                </h3>
                 <p>Parcel boundaries stored as WGS84 polygons — the same CRS the API returns,
                 so what you see on the map is what's in the database.</p>
               </div>
               <div className="standard-card">
-                <h3><span className="std-icon">⚿</span> Role-based access</h3>
+                <h3 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--marigold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  Role-based access
+                </h3>
                 <p>Citizens, officials, and admins see different, server-enforced views —
                 never a client-side check alone.</p>
               </div>
               <div className="standard-card">
-                <h3><span className="std-icon">▤</span> Full audit trail</h3>
+                <h3 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--marigold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                  </svg>
+                  Full audit trail
+                </h3>
                 <p>Every request status change is written to an audit log: who, what, when —
                 visible to officials and admins.</p>
               </div>
               <div className="standard-card">
-                <h3><span className="std-icon">⇄</span> Interoperable by design</h3>
+                <h3 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--marigold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <polyline points="16 3 21 3 21 8" />
+                    <line x1="4" y1="20" x2="21" y2="3" />
+                    <polyline points="21 16 21 21 16 21" />
+                    <line x1="15" y1="15" x2="21" y2="21" />
+                  </svg>
+                  Interoperable by design
+                </h3>
                 <p>New states onboard via a mapping layer into one canonical schema — proven
                 with Uttar Pradesh and Tamil Nadu's different formats.</p>
               </div>

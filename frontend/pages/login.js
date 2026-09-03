@@ -29,7 +29,7 @@ export default function Login() {
           <span className="eyebrow">BhoomiGrid</span>
           <h2>Every land record, one parcel-centric login.</h2>
           <p>Citizens, officials, and admins share the same platform — access is scoped
-          by role once you're signed in.</p>
+            by role once you're signed in.</p>
           <ul>
             <li>Search and view any parcel without an account</li>
             <li>Sign in to raise a service request and track it</li>
