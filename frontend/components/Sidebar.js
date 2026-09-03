@@ -56,27 +56,27 @@ export default function Sidebar({ isOpen, onClose }) {
         <nav className="sidebar-nav">
           <div className="sidebar-section-title">Navigation</div>
           <Link href="/" className={`sidebar-link ${router.pathname === '/' ? 'active' : ''}`}>
-            🏠 Home Overview
+            Home Overview
           </Link>
           <Link href="/search" className={`sidebar-link ${router.pathname === '/search' ? 'active' : ''}`}>
-            🔍 Parcel Search &amp; GIS Map
+            Parcel Search &amp; GIS Map
           </Link>
           <Link href="/dashboard" className={`sidebar-link ${router.pathname === '/dashboard' ? 'active' : ''}`}>
-            📊 User &amp; Staff Dashboard
+            User &amp; Staff Dashboard
           </Link>
 
           <div className="sidebar-section-title">AI &amp; ML Intelligence</div>
           <Link href="/benami" className={`sidebar-link ${router.pathname === '/benami' ? 'active' : ''}`}>
-            🕵️ Benami &amp; Entity Scanner
+            Benami &amp; Entity Scanner
           </Link>
           <Link href="/parcel/UP-VAR-0001" className="sidebar-link">
-            🛡️ Title Risk Score (UP-VAR-0001)
+            Title Risk Score (UP-VAR-0001)
           </Link>
           <Link href="/parcel/UP-LKO-0014" className="sidebar-link">
-            ⚠️ High Risk Anomaly (UP-LKO-0014)
+            High Risk Anomaly (UP-LKO-0014)
           </Link>
           <Link href="/parcel/UP-VAR-0001" className="sidebar-link">
-            🛰️ Satellite Land Change (NDVI)
+            Satellite Land Change (NDVI)
           </Link>
 
           <div className="sidebar-section-title">Sample Parcels</div>

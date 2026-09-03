@@ -75,11 +75,11 @@ export default function ChangeDetectionCard({ ulpin }) {
       </div>
 
       {loading && (
-        <div className="change-loading">🛰️ Querying satellite imagery — this can take a moment…</div>
+        <div className="change-loading">Querying satellite imagery — this can take a moment…</div>
       )}
 
       {error && (
-        <div className="risk-card-error">⚠ {error}</div>
+        <div className="risk-card-error">{error}</div>
       )}
 
       {data && (
@@ -106,7 +106,7 @@ export default function ChangeDetectionCard({ ulpin }) {
           {data.flags && data.flags.length > 0 && (
             <div className="change-flags">
               {data.flags.map((f) => (
-                <span key={f} className="change-flag">⚑ {f.replace(/_/g, ' ')}</span>
+                <span key={f} className="change-flag">{f.replace(/_/g, ' ')}</span>
               ))}
             </div>
           )}

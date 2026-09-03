@@ -20,6 +20,8 @@ def check(req: CheckRequest):
         report = check_parcel(req.ulpin)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Fraud check failed: {e}")
 
     return {
         "ulpin": report.ulpin,

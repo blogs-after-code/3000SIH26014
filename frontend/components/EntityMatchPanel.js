@@ -57,7 +57,7 @@ export default function EntityMatchPanel() {
   return (
     <section className="entity-panel">
       <div className="section-header" style={{ marginBottom: 20 }}>
-        <h2 style={{ fontSize: 20 }}>🔎 Entity Matching & Benami Scanner</h2>
+        <h2 style={{ fontSize: 20 }}>Entity Matching & Benami Scanner</h2>
       </div>
 
       <p className="entity-panel-desc">
@@ -126,7 +126,7 @@ export default function EntityMatchPanel() {
       {/* --- Benami scan --- */}
       <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 16 }}>
         <button className="entity-benami-btn" onClick={handleBenamiScan} disabled={scanLoading}>
-          {scanLoading ? 'Scanning…' : '🕵️ Run Benami Cluster Scan'}
+          {scanLoading ? 'Scanning…' : 'Run Benami Cluster Scan'}
         </button>
         {scanLoading && <span style={{ color: 'var(--slate)', fontSize: 13 }}>Scanning all ownership records…</span>}
       </div>

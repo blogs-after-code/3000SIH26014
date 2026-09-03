@@ -40,10 +40,35 @@ client = genai.Client(api_key=GOOGLE_API_KEY)
 app = FastAPI(title="Land Stack RAG Assistant")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=["*"],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request, exc):
+    print(f"Unhandled server error in RAG service: {exc}")
+    from fastapi.responses import JSONResponse
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "An internal error occurred. Please try again.", "error": str(exc)},
+        headers={"Access-Control-Allow-Origin": "*"},
+    )
+
+
+from fastapi.exceptions import RequestValidationError
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request, exc):
+    from fastapi.responses import JSONResponse
+    return JSONResponse(
+        status_code=422,
+        content={"detail": exc.errors()},
+        headers={"Access-Control-Allow-Origin": "*"},
+    )
 
 
 class AskRequest(BaseModel):
@@ -77,7 +102,12 @@ def fetch_parcel_data(ulpin: str) -> dict:
     """Fetch the full 8-layer unified record for a parcel by its ULPIN, queried
     directly from BhoomiGrid's Postgres schema. Call this whenever the user's
     question is about their own specific parcel."""
-    conn = get_db_connection()
+    try:
+        conn = get_db_connection()
+    except Exception as e:
+        print(f"DB connection error in fetch_parcel_data: {e}")
+        return {"error": f"Database temporarily unavailable: {e}"}
+
     try:
         cur = conn.cursor()
 
@@ -134,39 +164,58 @@ def fetch_parcel_data(ulpin: str) -> dict:
             "utilities": utilities,
             "tax": tax,
         })
+    except Exception as e:
+        print(f"Error querying parcel data: {e}")
+        return {"error": f"Failed to fetch parcel data: {e}"}
     finally:
-        conn.close()
+        try:
+            conn.close()
+        except Exception:
+            pass
 
 
 # --- Retrieval ---------------------------------------------------------------
 def retrieve_chunks(question: str, top_k: int = 3) -> list[str]:
-    q_embedding = client.models.embed_content(
-        model="models/gemini-embedding-001",
-        contents=question,
-        config=types.EmbedContentConfig(output_dimensionality=768),
-    ).embeddings[0].values
-
-    conn = get_db_connection()
     try:
+        q_embedding = client.models.embed_content(
+            model="models/gemini-embedding-001",
+            contents=question,
+            config=types.EmbedContentConfig(output_dimensionality=768),
+        ).embeddings[0].values
+    except Exception as e:
+        print(f"Embedding error: {e}")
+        return []
+
+    try:
+        conn = get_db_connection()
         cur = conn.cursor()
         # <=> is pgvector's cosine-distance operator — smaller is more similar.
-        # No special index needed at this table size; add an ivfflat/hnsw index
-        # later only if the corpus grows into the thousands of chunks.
         cur.execute(
             "SELECT content FROM land_docs ORDER BY embedding <=> %s::vector LIMIT %s",
             (q_embedding, top_k),
         )
         rows = cur.fetchall()
         return [r["content"] for r in rows]
+    except Exception as e:
+        print(f"Vector search error: {e}")
+        return []
     finally:
-        conn.close()
+        try:
+            conn.close()
+        except Exception:
+            pass
 
 
 # --- Endpoint ------------------------------------------------------------
 @app.post("/assistant/ask")
 def ask(req: AskRequest):
-    retrieved = retrieve_chunks(req.question)
-    context_block = "\n".join(f"- {c}" for c in retrieved)
+    try:
+        retrieved = retrieve_chunks(req.question)
+    except Exception as e:
+        print(f"Retrieval error: {e}")
+        retrieved = []
+
+    context_block = "\n".join(f"- {c}" for c in retrieved) if retrieved else "No specific document rules found."
 
     prompt = f"""You are a land governance assistant. Answer ONLY using the information given below.
 If the question is about a specific parcel, use the fetch_parcel_data tool to get its live details.
@@ -180,13 +229,41 @@ Citizen's ULPIN (if given): {req.ulpin or "none provided"}
 Question: {req.question}
 """
 
-    response = client.models.generate_content(
-        model="models/gemini-3.6-flash",
-        contents=prompt,
-        config=types.GenerateContentConfig(tools=[fetch_parcel_data]),
-    )
+    models_to_try = [
+        "models/gemini-2.5-flash",
+        "models/gemini-1.5-flash",
+        "models/gemini-2.0-flash",
+        "gemini-2.5-flash",
+        "gemini-1.5-flash",
+    ]
 
-    return {"answer": response.text, "sources_used": retrieved}
+    last_err = None
+    for model_name in models_to_try:
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(tools=[fetch_parcel_data]),
+            )
+            ans_text = getattr(response, "text", None)
+            if not ans_text and getattr(response, "candidates", None):
+                parts = []
+                for part in response.candidates[0].content.parts:
+                    if getattr(part, "text", None):
+                        parts.append(part.text)
+                ans_text = "".join(parts)
+
+            if ans_text:
+                return {"answer": ans_text, "sources_used": retrieved}
+        except Exception as e:
+            last_err = e
+            print(f"Model {model_name} failed: {e}. Trying fallback model...")
+
+    print(f"All models failed in /assistant/ask. Error: {last_err}")
+    return {
+        "answer": "The AI assistant is currently experiencing high service demand. Please try asking your question again in a moment, or view your parcel records directly.",
+        "sources_used": retrieved,
+    }
 
 
 @app.get("/")
