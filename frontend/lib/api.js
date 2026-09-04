@@ -20,7 +20,8 @@ export const ragApi = axios.create({
   baseURL: process.env.NEXT_PUBLIC_RAG_URL || 'http://localhost:8000',
 });
 
-/** ML Intelligence — FastAPI on port 8001 */
+/** ML Intelligence — Unified on port 8000 */
 export const mlApi = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_ML_URL || 'http://localhost:8001',
+  baseURL: process.env.NEXT_PUBLIC_ML_URL || 'http://localhost:8000',
 });
+

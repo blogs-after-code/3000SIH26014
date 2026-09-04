@@ -230,11 +230,13 @@ Question: {req.question}
 """
 
     models_to_try = [
+        "models/gemini-3.6-flash",
+        "models/gemini-3.7-flash",
+        "models/gemini-flash-latest",
+        "gemini-3.6-flash",
         "models/gemini-2.5-flash",
         "models/gemini-1.5-flash",
         "models/gemini-2.0-flash",
-        "gemini-2.5-flash",
-        "gemini-1.5-flash",
     ]
 
     last_err = None
@@ -266,6 +268,32 @@ Question: {req.question}
     }
 
 
+# ---------------------------------------------------------------------------
+# Mount MLPart Routers (Unifying RAG & ML Services on Port 8000)
+# ---------------------------------------------------------------------------
+import sys
+
+ml_part_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "MLPart"))
+if ml_part_dir not in sys.path:
+    sys.path.insert(0, ml_part_dir)
+
+try:
+    from change_detection.router import router as change_detection_router
+    from fraud_detection.router import router as fraud_detection_router
+    from entity_matching.router import router as entity_matching_router
+
+    app.include_router(change_detection_router)
+    app.include_router(fraud_detection_router)
+    app.include_router(entity_matching_router)
+    print("[OK] Successfully mounted MLPart routers into Unified AI & ML Suite on port 8000.")
+except Exception as e:
+    print(f"Warning: Could not mount MLPart routers: {e}")
+
+
 @app.get("/")
 def health():
-    return {"status": "ok"}
+    return {
+        "status": "ok",
+        "service": "BhoomiGrid Unified AI & ML Suite",
+        "features": ["assistant", "change-detection", "fraud-detection", "entity-matching"],
+    }
