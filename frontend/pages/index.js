@@ -23,7 +23,7 @@ export default function Home() {
           <h1>{t('heroTitle')}</h1>
           <p className="lede">{t('heroSubtitle')}</p>
 
-          <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 24 }}>
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, flexWrap: 'wrap', marginTop: 28 }}>
             <Link className="btn" href="/search" style={{ padding: '12px 24px', fontSize: 15 }}>
               {t('heroCtaMap')}
             </Link>
@@ -175,35 +175,43 @@ export default function Home() {
             {t('f3_desc')}
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16, marginBottom: 28 }}>
-            <div className="card" style={{ padding: 20, background: 'var(--surface)', border: '1px solid var(--slate-light)', borderRadius: 12 }}>
-              <strong style={{ fontSize: 15, color: 'var(--ink)' }}>1. {t('f3_p1_title')}</strong>
-              <p style={{ fontSize: 13, color: 'var(--slate)', margin: '4px 0 14px', lineHeight: 1.5 }}>{t('f3_p1_desc')}</p>
-              <Link href="/knowledge-hub" className="btn btn-outline btn-sm">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 18, marginBottom: 28 }}>
+            <div className="card" style={{ padding: 22, background: 'var(--surface)', border: '1px solid var(--slate-light)', borderRadius: 12, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+              <div>
+                <strong style={{ fontSize: 15, color: 'var(--ink)' }}>1. {t('f3_p1_title')}</strong>
+                <p style={{ fontSize: 13, color: 'var(--slate)', margin: '6px 0 16px', lineHeight: 1.5 }}>{t('f3_p1_desc')}</p>
+              </div>
+              <Link href="/knowledge-hub" className="btn btn-outline btn-sm" style={{ width: 'fit-content' }}>
                 {isHindi ? 'विधिक केंद्र व एआई →' : 'Knowledge Hub & AI →'}
               </Link>
             </div>
 
-            <div className="card" style={{ padding: 20, background: 'var(--surface)', border: '1px solid var(--slate-light)', borderRadius: 12 }}>
-              <strong style={{ fontSize: 15, color: 'var(--ink)' }}>2. {t('f3_p2_title')}</strong>
-              <p style={{ fontSize: 13, color: 'var(--slate)', margin: '4px 0 14px', lineHeight: 1.5 }}>{t('f3_p2_desc')}</p>
-              <Link href="/satellite" className="btn btn-outline btn-sm">
+            <div className="card" style={{ padding: 22, background: 'var(--surface)', border: '1px solid var(--slate-light)', borderRadius: 12, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+              <div>
+                <strong style={{ fontSize: 15, color: 'var(--ink)' }}>2. {t('f3_p2_title')}</strong>
+                <p style={{ fontSize: 13, color: 'var(--slate)', margin: '6px 0 16px', lineHeight: 1.5 }}>{t('f3_p2_desc')}</p>
+              </div>
+              <Link href="/satellite" className="btn btn-outline btn-sm" style={{ width: 'fit-content' }}>
                 {isHindi ? 'उपग्रह जांच खोलें →' : 'Launch Satellite Tool →'}
               </Link>
             </div>
 
-            <div className="card" style={{ padding: 20, background: 'var(--surface)', border: '1px solid var(--slate-light)', borderRadius: 12 }}>
-              <strong style={{ fontSize: 15, color: 'var(--ink)' }}>3. {t('f3_p3_title')}</strong>
-              <p style={{ fontSize: 13, color: 'var(--slate)', margin: '4px 0 14px', lineHeight: 1.5 }}>{t('f3_p3_desc')}</p>
-              <Link href="/fraud-detection" className="btn btn-outline btn-sm">
+            <div className="card" style={{ padding: 22, background: 'var(--surface)', border: '1px solid var(--slate-light)', borderRadius: 12, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+              <div>
+                <strong style={{ fontSize: 15, color: 'var(--ink)' }}>3. {t('f3_p3_title')}</strong>
+                <p style={{ fontSize: 13, color: 'var(--slate)', margin: '6px 0 16px', lineHeight: 1.5 }}>{t('f3_p3_desc')}</p>
+              </div>
+              <Link href="/fraud-detection" className="btn btn-outline btn-sm" style={{ width: 'fit-content' }}>
                 {isHindi ? 'धोखाधड़ी स्कैनर खोलें →' : 'Open Fraud Scanner →'}
               </Link>
             </div>
 
-            <div className="card" style={{ padding: 20, background: 'var(--surface)', border: '1px solid var(--slate-light)', borderRadius: 12 }}>
-              <strong style={{ fontSize: 15, color: 'var(--ink)' }}>4. {t('f3_p4_title')}</strong>
-              <p style={{ fontSize: 13, color: 'var(--slate)', margin: '4px 0 14px', lineHeight: 1.5 }}>{t('f3_p4_desc')}</p>
-              <Link href="/benami" className="btn btn-outline btn-sm">
+            <div className="card" style={{ padding: 22, background: 'var(--surface)', border: '1px solid var(--slate-light)', borderRadius: 12, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+              <div>
+                <strong style={{ fontSize: 15, color: 'var(--ink)' }}>4. {t('f3_p4_title')}</strong>
+                <p style={{ fontSize: 13, color: 'var(--slate)', margin: '6px 0 16px', lineHeight: 1.5 }}>{t('f3_p4_desc')}</p>
+              </div>
+              <Link href="/benami" className="btn btn-outline btn-sm" style={{ width: 'fit-content' }}>
                 {isHindi ? 'बेनामी जांच खोलें →' : 'Launch Benami Scanner →'}
               </Link>
             </div>
