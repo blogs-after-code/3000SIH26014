@@ -48,7 +48,7 @@ export const translations = {
 
     // Home Page Hero
     heroEyebrow: 'Unified Cadastral Public Digital Infrastructure',
-    heroTitle: 'One Parcel. One Digital Bhu-Aadhaar. Every Department Connected.',
+    heroTitle: 'One parcel. One digital identity. Every department connected.',
     heroSubtitle:
       'Land governance in India is historically split across revenue, registration, planning, municipal, banking, and court databases. BhoomiGrid binds all eight departmental layers to a single 14-digit ULPIN for instant, transparent public verification.',
     heroCtaMap: 'Explore Interactive GIS Map →',
@@ -188,7 +188,7 @@ export const translations = {
 
     // Home Page Hero
     heroEyebrow: 'एकीकृत भू-स्थानिक राष्ट्रीय डिजिटल सार्वजनिक अवसंरचना',
-    heroTitle: 'एक भूखंड। एक डिजिटल भू-आधार। हर विभाग एक साथ जुड़ा।',
+    heroTitle: 'एक भूखंड। एक डिजिटल पहचान। हर विभाग आपस में जुड़ा।',
     heroSubtitle:
       'भारत में भूमि शासन राजस्व, रजिस्ट्री, नगर नियोजन, बैंक और अदालतों में बंटा हुआ था। भूमिग्रिड सभी आठ विभागीय अभिलेखों को 14-अंकीय भू-आधार (ULPIN) से जोड़कर पारदर्शी सार्वजनिक जांच संभव बनाता है।',
     heroCtaMap: 'सजीव जीआईएस भू-नक्शा देखें →',
