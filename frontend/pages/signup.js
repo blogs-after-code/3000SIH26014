@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
-import Navbar from '../components/Navbar';
 import api from '../lib/api';
 
 export default function Signup() {
@@ -21,7 +20,6 @@ export default function Signup() {
 
   return (
     <div>
-      <Navbar />
       <div className="auth-shell">
         <div className="auth-panel">
           <span className="eyebrow">BhoomiGrid</span>

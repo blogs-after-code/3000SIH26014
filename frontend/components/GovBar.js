@@ -95,26 +95,18 @@ export default function GovBar() {
           aria-label="Toggle high contrast mode"
           title="High contrast"
         >
-          ◐ {highContrast ? 'On' : 'Off'}
+          {highContrast ? 'Contrast: On' : 'Contrast: Off'}
         </button>
         <span className="gov-bar-divider" aria-hidden="true" />
-        <div className="gov-bar-lang-wrap">
-          <button
-            type="button"
-            className="gov-bar-btn"
-            onClick={() => setLangMenuOpen((o) => !o)}
-            aria-haspopup="listbox"
-            aria-expanded={langMenuOpen}
-          >
-            {lang.toUpperCase()} ▾
-          </button>
-          {langMenuOpen && (
-            <div className="gov-bar-lang-menu" role="listbox">
-              <button type="button" role="option" aria-selected={lang === 'en'} onClick={() => { setLang('en'); setLangMenuOpen(false); }}>English</button>
-              <button type="button" role="option" aria-selected={lang === 'hi'} onClick={() => { setLang('hi'); setLangMenuOpen(false); }}>हिन्दी</button>
-            </div>
-          )}
-        </div>
+        <button
+          type="button"
+          className="gov-bar-btn"
+          onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
+          style={{ fontWeight: 600, padding: '2px 8px', background: 'rgba(255,255,255,0.12)', borderRadius: 4 }}
+          title={lang === 'en' ? 'Switch to Hindi (हिन्दी)' : 'Switch to English'}
+        >
+          {lang === 'en' ? 'हिन्दी' : 'English'}
+        </button>
         <span className="gov-bar-divider" aria-hidden="true" />
         <button
           type="button"
@@ -148,8 +140,8 @@ function IndianFlag({ size = 16 }) {
             key={i}
             x1="12"
             y1="8"
-            x2={12 + 2.1 * Math.cos((angle * Math.PI) / 180)}
-            y2={8 + 2.1 * Math.sin((angle * Math.PI) / 180)}
+            x2={Number((12 + 2.1 * Math.cos((angle * Math.PI) / 180)).toFixed(4))}
+            y2={Number((8 + 2.1 * Math.sin((angle * Math.PI) / 180)).toFixed(4))}
             stroke="#000080"
             strokeWidth="0.22"
           />
